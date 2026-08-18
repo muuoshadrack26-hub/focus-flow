@@ -1,7 +1,8 @@
-
+from fastapi import Depends
 from pydantic import BaseModel
 from sqlalchemy import Column, Integer, String, Boolean, ForeignKey
-from sqlmodel import Field
+from sqlalchemy.sql.annotation import Annotated
+from sqlmodel import Field, Session
 from sqlalchemy.orm import DeclarativeBase,mapped_column,Mapped,relationship
 
 class Base(DeclarativeBase):
@@ -17,3 +18,5 @@ class Choices(Base):
     choice_text=Column(String,index=True)
     is_correct=Column(Boolean,default=False)
     question_id = Column(Integer, ForeignKey("questions.id"))
+
+
